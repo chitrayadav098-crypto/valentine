@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      background: pink;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    h1 {
+      margin-top: 100px;
+      font-size: 50px;
+      color: white;
+      text-shadow: 2px 2px 5px red;
+    }
+
+    button {
+      font-size: 30px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 20px;
+    }
+
+    #yesBtn {
+      background: green;
+      color: white;
+    }
+
+    #noBtn {
+      background: red;
+      color: white;
+      position: absolute;
+    }
+
+    #lovePage {
+      display: none;
+    }
+
+    img {
+      width: 320px;
+      margin-top: 30px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page 1 -->
+  <div id="mainPage">
+    <h1>💖 Abhijith Nair, will you be my Valentine? 💖</h1>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="lovePage">
+    <h1>OMG 😭 I LOVE YOU SO MUCH ❤️</h1>
+
+    <!-- Custom GIF -->
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Place NO button initially
+    noBtn.style.left = "60%";
+    noBtn.style.top = "55%";
+
+    // Function to move NO button randomly
+    function moveNoButton() {
+      let x = Math.random() * (window.innerWidth - 150);
+      let y = Math.random() * (window.innerHeight - 100);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Escape when hovered
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Escape when clicked (extra safety)
+    noBtn.addEventListener("click", moveNoButton);
+
+    // YES button → Love page
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("mainPage").style.display = "none";
+      document.getElementById("lovePage").style.display = "block";
+    });
+
+    // Hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
